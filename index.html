@@ -10,7 +10,1323 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="./style.css?v=2">
+    <style>
+/* ========== RESET & BASE ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 65px;
+}
+
+body {
+    font-family: 'Inter', 'Times New Roman', sans-serif;
+    background-color: #F5F7FA;
+    color: #1C1C1C;
+    line-height: 1.7;
+}
+
+a { text-decoration: none; }
+
+/* ========== NAVBAR ========== */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 62px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid #E0E0E0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    z-index: 1000;
+    padding: 0 24px;
+}
+
+.nav-brand {
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: #26593A;
+    letter-spacing: 2px;
+    position: absolute;
+    left: 24px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 36px;
+}
+
+.nav-link {
+    font-size: 14px;
+    font-weight: 500;
+    color: #444;
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
+    transition: color 0.25s, border-color 0.25s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #26593A;
+    border-bottom-color: #26593A;
+}
+
+/* Hamburger */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: absolute;
+    right: 20px;
+    padding: 6px;
+}
+
+.hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: #26593A;
+    border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+.hamburger.is-active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.is-active span:nth-child(2) { opacity: 0; }
+.hamburger.is-active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ========== SECTION BASE ========== */
+.section {
+    padding: 80px 5% 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-alt {
+    background: #FFFFFF;
+    max-width: 100%;
+    padding: 80px 10%;
+}
+
+.section-alt > * { max-width: 1100px; margin-left: auto; margin-right: auto; }
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #1C1C1C;
+    text-align: center;
+    letter-spacing: -0.5px;
+}
+
+.divider {
+    width: 50px;
+    height: 4px;
+    background: #26593A;
+    border-radius: 4px;
+    margin: 12px auto 40px;
+}
+
+.section-desc {
+    text-align: center;
+    color: #666;
+    margin-bottom: 40px;
+    font-size: 1rem;
+}
+
+.section-sub-label {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #26593A;
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+/* ========== BERANDA / HERO ========== */
+.hero-section {
+    padding-top: 100px;
+    max-width: 100%;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E8E8E8;
+}
+
+.hero-inner {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    max-width: 1100px;
+    margin: 0 auto 50px;
+    padding: 0 5%;
+}
+
+.hero-photo {
+    flex-shrink: 0;
+}
+
+.hero-photo img {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #26593A;
+    box-shadow: 0 8px 30px rgba(38, 89, 58, 0.2);
+}
+
+.hero-text { flex: 1; }
+
+.hero-label {
+    font-size: 0.9rem;
+    color: #26593A;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+}
+
+.hero-name {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #1C1C1C;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    letter-spacing: -1px;
+}
+
+.hero-role {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 16px;
+    font-weight: 500;
+}
+
+.hero-desc {
+    font-size: 0.95rem;
+    color: #444;
+    line-height: 1.8;
+    margin-bottom: 24px;
+    max-width: 560px;
+}
+
+.hero-btns {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: #26593A;
+    color: #fff;
+    border: 2px solid #26593A;
+}
+
+.btn-primary:hover {
+    background: #1a3f28;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(38,89,58,0.3);
+}
+
+.btn-outline {
+    background: transparent;
+    color: #26593A;
+    border: 2px solid #26593A;
+}
+
+.btn-outline:hover {
+    background: #26593A;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* Sosmed */
+.sosmed {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.sosmed a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 15px;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1C1C1C;
+    border: 1.5px solid #ddd;
+    background: #fff;
+    transition: all 0.3s ease;
+}
+
+.sosmed a:hover { transform: translateY(-3px); box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+.sosmed a.link-linkedin:hover { background: #0077b5; color: #fff; border-color: #0077b5; }
+.sosmed a.link-wa:hover { background: #25d366; color: #fff; border-color: #25d366; }
+.sosmed a.link-github:hover { background: #333; color: #fff; border-color: #333; }
+.sosmed a.link-email:hover { background: #db4437; color: #fff; border-color: #db4437; }
+
+/* GitHub Chart */
+.github-box {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 5% 50px;
+}
+
+.chart-wrapper {
+    width: 100%;
+}
+
+.chart-wrapper img {
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid #E0E0E0;
+    display: block;
+}
+
+/* ========== PROFIL ========== */
+.profil-grid {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.profil-photo-wrap {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.profil-photo {
+    width: 200px;
+    height: 200px;
+    border-radius: 20px;
+    object-fit: cover;
+    border: 3px solid #26593A;
+    box-shadow: 0 8px 25px rgba(38,89,58,0.2);
+    display: block;
+}
+
+.profil-badge {
+    position: absolute;
+    bottom: -12px;
+    right: -12px;
+    background: #26593A;
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.profil-table {
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.profil-table tr {
+    border-bottom: 1px solid #F0F0F0;
+}
+
+.profil-table td {
+    padding: 12px 16px;
+    color: #333;
+}
+
+.profil-table td:first-child {
+    color: #555;
+    font-weight: 500;
+    white-space: nowrap;
+    min-width: 160px;
+}
+
+.profil-table a { color: #26593A; font-weight: 600; }
+.profil-table a:hover { text-decoration: underline; }
+
+.icon-green { color: #26593A; margin-right: 6px; }
+
+/* ========== KEAHLIAN ========== */
+.skill-categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.skill-cat {
+    background: #F8FAFB;
+    border-radius: 14px;
+    padding: 24px;
+    border: 1px solid #E8E8E8;
+}
+
+.skill-cat h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #1C1C1C;
+}
+
+.skill-list { display: flex; flex-direction: column; gap: 14px; }
+
+.skill-item {
+    display: grid;
+    grid-template-columns: 30px 90px 1fr;
+    align-items: center;
+    gap: 10px;
+}
+
+.skill-item img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+}
+
+.skill-item span {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.skill-bar {
+    height: 7px;
+    background: #E8E8E8;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.skill-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #26593A, #3aaa6e);
+    border-radius: 10px;
+    width: 0%;
+    transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ========== SWOT ========== */
+.swot-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.swot-card {
+    border-radius: 14px;
+    padding: 28px;
+    border-left: 5px solid;
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.swot-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+}
+
+.swot-s { border-color: #26593A; }
+.swot-w { border-color: #e74c3c; }
+.swot-o { border-color: #f59e0b; }
+.swot-t { border-color: #6366f1; }
+
+.swot-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.swot-letter {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.swot-s .swot-letter { background: #26593A; }
+.swot-w .swot-letter { background: #e74c3c; }
+.swot-o .swot-letter { background: #f59e0b; }
+.swot-t .swot-letter { background: #6366f1; }
+
+.swot-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1C1C1C;
+}
+
+.swot-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.swot-card ul li {
+    font-size: 0.9rem;
+    color: #444;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.5;
+}
+
+.swot-s li i { color: #26593A; margin-top: 4px; flex-shrink: 0; }
+.swot-w li i { color: #e74c3c; margin-top: 4px; flex-shrink: 0; }
+.swot-o li i { color: #f59e0b; margin-top: 4px; flex-shrink: 0; }
+.swot-t li i { color: #6366f1; margin-top: 4px; flex-shrink: 0; }
+
+/* ========== PROYEK ========== */
+.proyek-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.proyek-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #E8E8E8;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.proyek-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+
+.proyek-preview {
+    height: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: rgba(255,255,255,0.9);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.proyek-body { padding: 22px; }
+
+.proyek-body h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #1C1C1C;
+}
+
+.proyek-body p {
+    font-size: 0.875rem;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 14px;
+}
+
+.proyek-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.proyek-tags span {
+    background: #F0F7F3;
+    color: #26593A;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid #c8e6d4;
+}
+
+.proyek-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #26593A;
+    border: 1.5px solid #26593A;
+    padding: 7px 16px;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.proyek-link:hover {
+    background: #26593A;
+    color: #fff;
+}
+
+/* ========== SERTIFIKAT ========== */
+.sertif-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 22px;
+}
+
+.sertif-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #E8E8E8;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+}
+
+.sertif-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.1);
+}
+
+.sertif-icon-wrap {
+    width: 100%;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    color: #fff;
+    background: #e0e0e0;
+}
+
+.sertif-icon-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+}
+
+.sertif-body {
+    padding: 18px 18px 16px;
+    flex: 1;
+}
+
+.sertif-issuer {
+    font-size: 11px;
+    font-weight: 600;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.sertif-issuer i { margin-right: 4px; }
+
+.sertif-body h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #1C1C1C;
+    margin-bottom: 6px;
+    line-height: 1.35;
+}
+
+.sertif-body p {
+    font-size: 0.8rem;
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.sertif-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.sertif-meta > span:first-child {
+    font-size: 11px;
+    color: #888;
+}
+
+.sertif-badge {
+    background: #F0F7F3;
+    color: #26593A;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid #c8e6d4;
+}
+
+.sertif-badge-gold {
+    background: #FFF8E7;
+    color: #b45309;
+    border-color: #f6d860;
+}
+
+.sertif-badge-teal {
+    background: #E6FAF8;
+    color: #0f766e;
+    border-color: #99e4dc;
+}
+
+.sertif-badge-blue {
+    background: #EFF6FF;
+    color: #2563eb;
+    border-color: #bfdbfe;
+}
+
+.sertif-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #26593A;
+    border: 1.5px solid #26593A;
+    padding: 5px 13px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.sertif-link:hover {
+    background: #26593A;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+
+/* ========== TUGAS KEWIRAUSAHAAN ========== */
+.task-switcher {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.task-tab-btn {
+    background: #fff;
+    border: 2px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 18px 20px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-family: inherit;
+}
+
+.task-tab-btn:hover {
+    border-color: #26593A;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(38, 89, 58, 0.1);
+}
+
+.task-tab-btn.active {
+    border-color: #26593A;
+    background: #F0F7F3;
+    box-shadow: 0 8px 24px rgba(38, 89, 58, 0.14);
+}
+
+.task-tab-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+    background: #26593A;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+
+.task-tab-btn.active .task-tab-icon {
+    background: #1a3f28;
+}
+
+.task-tab-meta {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: #26593A;
+    margin-bottom: 3px;
+}
+
+.task-tab-title {
+    display: block;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1C1C1C;
+    line-height: 1.3;
+    margin-bottom: 4px;
+}
+
+.task-tab-desc {
+    display: block;
+    font-size: 0.82rem;
+    color: #666;
+    line-height: 1.45;
+}
+
+.task-panel {
+    display: block;
+    margin-bottom: 48px;
+}
+
+.task-panel:last-child {
+    margin-bottom: 0;
+}
+
+.task-panel.is-hidden {
+    display: none;
+}
+
+.task-header-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 30px;
+    border: 1px solid #E5E7EB;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    margin-bottom: 24px;
+    border-top: 5px solid #26593A;
+}
+
+.task-header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.task-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #26593A;
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 13px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+}
+
+.task-header-card h3 {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: #1C1C1C;
+    letter-spacing: -0.4px;
+    line-height: 1.25;
+    margin-bottom: 8px;
+}
+
+.task-header-card .lead {
+    font-size: 0.96rem;
+    color: #555;
+    max-width: 780px;
+}
+
+.quote-banner {
+    margin-top: 18px;
+    background: #F0F7F3;
+    border-left: 4px solid #26593A;
+    padding: 13px 18px;
+    border-radius: 0 10px 10px 0;
+    font-style: italic;
+    font-weight: 600;
+    color: #1e462e;
+    font-size: 0.93rem;
+}
+
+.meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid #EDF2F7;
+}
+
+.meta-box {
+    background: #F8FAFC;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid #E2E8F0;
+}
+
+.meta-box small {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #64748B;
+    margin-bottom: 2px;
+}
+
+.meta-box span {
+    font-size: 0.87rem;
+    font-weight: 600;
+    color: #1C1C1C;
+}
+
+.content-block {
+    background: #fff;
+    border-radius: 16px;
+    padding: 26px;
+    border: 1px solid #E5E7EB;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+    margin-bottom: 22px;
+}
+
+.content-block .swot-card {
+    background: #F8FAFB;
+    border-top: 1px solid #EAECEF;
+    border-right: 1px solid #EAECEF;
+    border-bottom: 1px solid #EAECEF;
+    box-shadow: none;
+}
+
+.content-block .swot-card h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1C1C1C;
+}
+
+.block-title {
+    font-size: 1.18rem;
+    font-weight: 800;
+    color: #1C1C1C;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.block-title i { color: #26593A; }
+
+.block-subtitle {
+    font-size: 0.9rem;
+    color: #64748B;
+    margin-bottom: 18px;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+.spectrum-card {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.spectrum-card.is-entrepreneur { border-top: 4px solid #26593A; }
+.spectrum-card.is-pns { border-top: 4px solid #2563EB; }
+
+.spectrum-card h4 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.spectrum-item {
+    margin-bottom: 9px;
+    font-size: 0.9rem;
+    color: #334155;
+}
+
+.spectrum-item strong { color: #1C1C1C; }
+
+.table-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid #E2E8F0;
+    margin-top: 12px;
+}
+
+table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.87rem;
+    background: #fff;
+}
+
+table.data-table thead th {
+    background: #26593A;
+    color: #fff;
+    font-weight: 700;
+    text-align: left;
+    padding: 11px 14px;
+    white-space: nowrap;
+}
+
+table.data-table tbody td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #EDF2F7;
+    color: #334155;
+    vertical-align: top;
+}
+
+table.data-table tbody tr:nth-child(even) { background: #F8FAFC; }
+table.data-table tbody tr:last-child td { border-bottom: none; }
+.row-highlight { background: #F0F7F3 !important; font-weight: 600; }
+
+.badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+.badge-green { background: #E8F3EC; color: #26593A; border: 1px solid #c8e6d4; }
+.badge-amber { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
+.badge-blue { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+.badge-red { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+
+.mini-card {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.mini-card h4 {
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: #1C1C1C;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.mini-card p, .mini-card li {
+    font-size: 0.86rem;
+    color: #475569;
+    line-height: 1.55;
+}
+
+.mini-card ul {
+    padding-left: 18px;
+    margin-top: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.chapter-nav {
+    position: sticky;
+    top: 70px;
+    z-index: 90;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin-bottom: 22px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.chapter-link {
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #475569;
+    background: #F1F5F9;
+    white-space: nowrap;
+    transition: all 0.2s;
+}
+
+.chapter-link:hover, .chapter-link.active {
+    background: #26593A;
+    color: #fff;
+}
+
+.figure-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+}
+
+.figure-card {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: zoom-in;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.figure-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.figure-card img {
+    width: 100%;
+    height: 165px;
+    object-fit: cover;
+    background: #fff;
+    display: block;
+}
+
+.figure-single {
+    margin-top: 16px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: zoom-in;
+}
+
+.figure-single img {
+    width: 100%;
+    max-height: 430px;
+    object-fit: contain;
+    background: #fff;
+    padding: 10px;
+    display: block;
+}
+
+.figure-caption {
+    padding: 10px 14px;
+    font-size: 0.8rem;
+    color: #475569;
+    border-top: 1px solid #E2E8F0;
+    line-height: 1.45;
+}
+
+.sub-h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #26593A;
+    margin: 20px 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.clean-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.clean-list li {
+    font-size: 0.9rem;
+    color: #334155;
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+}
+
+.clean-list li i {
+    color: #26593A;
+    margin-top: 4px;
+    flex-shrink: 0;
+}
+
+/* Lightbox Modal */
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.88);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.lightbox.open { display: flex; }
+
+.lightbox-inner {
+    max-width: 980px;
+    max-height: 90vh;
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.lightbox-inner img {
+    max-height: 76vh;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    background: #f8fafc;
+    margin: 0 auto;
+    display: block;
+}
+
+.lightbox-caption {
+    padding: 12px 18px;
+    font-size: 0.88rem;
+    color: #334155;
+    border-top: 1px solid #E2E8F0;
+    background: #fff;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(28, 28, 28, 0.8);
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+    background: #1C1C1C;
+    color: #aaa;
+    text-align: center;
+    padding: 28px 20px;
+    font-size: 0.875rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer strong { color: #fff; }
+
+.footer-links {
+    display: flex;
+    gap: 16px;
+}
+
+.footer-links a {
+    color: #aaa;
+    font-size: 1.1rem;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover { color: #fff; }
+
+/* ========== RESPONSIVE TABLET ========== */
+@media (max-width: 900px) {
+    .hero-inner {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .hero-desc { margin: 0 auto 24px; }
+    .hero-btns { justify-content: center; }
+    .sosmed { justify-content: center; }
+
+    .profil-grid { flex-direction: column; text-align: center; }
+    .profil-photo-wrap { margin-bottom: 20px; }
+
+    .swot-grid, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+
+    .section-alt { padding: 60px 5%; }
+}
+
+/* ========== RESPONSIVE MOBILE ========== */
+@media (max-width: 600px) {
+    .hamburger { display: flex; }
+
+    .nav-links {
+        display: none;
+        position: fixed;
+        top: 62px;
+        left: 0;
+        right: 0;
+        background: rgba(255,255,255,0.97);
+        backdrop-filter: blur(20px);
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 0 30px;
+        gap: 20px;
+        border-bottom: 1px solid #E0E0E0;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .nav-links.open { display: flex; }
+
+    .hero-name { font-size: 1.8rem; }
+
+    .skill-categories { grid-template-columns: 1fr; }
+
+    .sertif-grid { grid-template-columns: 1fr; }
+
+    .proyek-grid { grid-template-columns: 1fr; }
+}
+    </style>
     <link rel="icon" type="image/x-icon" href="user.png">
 </head>
 
@@ -23,6 +1339,7 @@
             <li><a href="#profil" class="nav-link">Profil</a></li>
             <li><a href="#keahlian" class="nav-link">Keahlian</a></li>
             <li><a href="#swot" class="nav-link">SWOT</a></li>
+            <li><a href="#tugas" class="nav-link">Tugas</a></li>
             <li><a href="#proyek" class="nav-link">Proyek</a></li>
             <li><a href="#sertifikat" class="nav-link">Sertifikat</a></li>
         </ul>
@@ -35,7 +1352,7 @@
     <section id="beranda" class="section hero-section">
         <div class="hero-inner">
             <div class="hero-photo">
-                <img src="profil.jpeg" alt="Foto Amar Subagja Firdaus">
+                <img src="https://raw.githubusercontent.com/Geo-park/PORTOFOLIO/main/profil.jpeg" alt="Foto Amar Subagja Firdaus">
             </div>
             <div class="hero-text">
                 <p class="hero-label">Halo, saya</p>
@@ -50,6 +1367,7 @@
                 </p>
                 <div class="hero-btns">
                     <a href="#proyek" class="btn btn-primary"><i class="fa-solid fa-laptop-code"></i> Lihat Proyek</a>
+                    <a href="#tugas" class="btn btn-outline"><i class="fa-solid fa-book-open"></i> Tugas Kewirausahaan</a>
                     <a href="#sertifikat" class="btn btn-outline"><i class="fa-solid fa-certificate"></i> Sertifikat</a>
                 </div>
                 <div class="sosmed">
@@ -82,7 +1400,7 @@
         <div class="divider"></div>
         <div class="profil-grid">
             <div class="profil-photo-wrap">
-                <img src="profil.jpeg" alt="Amar Subagja Firdaus" class="profil-photo">
+                <img src="https://raw.githubusercontent.com/Geo-park/PORTOFOLIO/main/profil.jpeg" alt="Amar Subagja Firdaus" class="profil-photo">
                 <div class="profil-badge"><i class="fa-solid fa-code"></i> Dev</div>
             </div>
             <div class="profil-info">
@@ -288,6 +1606,875 @@
                     <li><i class="fa-solid fa-triangle-exclamation"></i> Beban kerja</li>
                     <li><i class="fa-solid fa-triangle-exclamation"></i> Risiko tertinggal kompetensi</li>
                 </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- TUGAS KEWIRAUSAHAAN -->
+    <section id="tugas" class="section" style="border-top: 1px solid #E5E7EB;">
+        <h2 class="section-title">Tugas Kewirausahaan</h2>
+        <div class="divider"></div>
+        <p class="section-desc">Dokumentasi terstruktur Tugas 1 (Analisis SWOT Wirausaha vs PNS) dan Tugas 2 (Laporan Studi Kasus Kedai Kopi &ldquo;On The Side&rdquo;) &mdash; UIN SMH Banten.</p>
+
+        <div class="task-switcher" role="tablist" aria-label="Pilih Tugas Kewirausahaan">
+            <button class="task-tab-btn active" data-filter="all" type="button">
+                <div class="task-tab-icon"><i class="fa-solid fa-layer-group"></i></div>
+                <div>
+                    <span class="task-tab-meta">Tampilan Lengkap</span>
+                    <span class="task-tab-title">Semua Tugas (1 &amp; 2)</span>
+                    <span class="task-tab-desc">Tampilkan Tugas 1 dan Tugas 2 secara berurutan.</span>
+                </div>
+            </button>
+            <button class="task-tab-btn" data-filter="t1" type="button">
+                <div class="task-tab-icon"><i class="fa-solid fa-chess-knight"></i></div>
+                <div>
+                    <span class="task-tab-meta">Tugas 1 &middot; PPTX</span>
+                    <span class="task-tab-title">SWOT Wirausaha vs PNS</span>
+                    <span class="task-tab-desc">Komparasi strategis jalur karier bisnis mandiri vs aparatur negara.</span>
+                </div>
+            </button>
+            <button class="task-tab-btn" data-filter="t2" type="button">
+                <div class="task-tab-icon"><i class="fa-solid fa-mug-hot"></i></div>
+                <div>
+                    <span class="task-tab-meta">Tugas 2 &middot; Laporan Kelompok 3</span>
+                    <span class="task-tab-title">Laporan Studi Kasus &ldquo;On The Side&rdquo;</span>
+                    <span class="task-tab-desc">Diferensiasi, BMC Dua Nyawa, Lean Ops, &amp; Digitalisasi UMKM.</span>
+                </div>
+            </button>
+        </div>
+
+        <!-- TUGAS 1 -->
+        <div id="tugas-1" class="task-panel">
+            <div class="task-header-card">
+                <div class="task-header-top">
+                    <div>
+                        <span class="task-pill"><i class="fa-solid fa-file-powerpoint"></i> TUGAS 1 &middot; ANALISIS SWOT</span>
+                        <h3>Komparasi Strategis Jalur Karier: SWOT Wirausaha vs PNS</h3>
+                        <p class="lead">
+                            Evaluasi komparatif antara fleksibilitas pertumbuhan bisnis mandiri versus stabilitas pengabdian aparatur negara.
+                        </p>
+                    </div>
+                    <a href="SWOT%20Wirausaha%20vs%20PNS.pptx" download class="btn btn-primary">
+                        <i class="fa-solid fa-download"></i> Unduh PPTX
+                    </a>
+                </div>
+                <div class="meta-grid">
+                    <div class="meta-box">
+                        <small>Topik</small>
+                        <span>SWOT Wirausaha vs PNS</span>
+                    </div>
+                    <div class="meta-box">
+                        <small>Fokus Kajian</small>
+                        <span>Dimensi Internal, Eksternal &amp; Profil Risiko</span>
+                    </div>
+                    <div class="meta-box">
+                        <small>Penyusun</small>
+                        <span>Amar Subagja Firdaus</span>
+                    </div>
+                    <div class="meta-box">
+                        <small>Sumber Berkas</small>
+                        <span>SWOT Wirausaha vs PNS.pptx (13 Slide)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-block">
+                <h4 class="block-title"><i class="fa-solid fa-scale-balanced"></i> Fondasi Karier: Dua Spektrum Profesi</h4>
+                <p class="block-subtitle">Perbedaan mendasar orientasi, prinsip risiko, dan kendali antara Wirausaha dan Pegawai Negeri Sipil (PNS).</p>
+                <div class="grid-2">
+                    <div class="spectrum-card is-entrepreneur">
+                        <h4><i class="fa-solid fa-rocket" style="color:#26593A;"></i> Wirausaha (Bisnis)</h4>
+                        <div class="spectrum-item"><strong>Orientasi:</strong> Penciptaan nilai pasar mandiri.</div>
+                        <div class="spectrum-item"><strong>Prinsip:</strong> Risiko tinggi, potensi imbalan tinggi.</div>
+                        <div class="spectrum-item"><strong>Kendali:</strong> Otonomi penuh atas arah keputusan.</div>
+                    </div>
+                    <div class="spectrum-card is-pns">
+                        <h4><i class="fa-solid fa-landmark" style="color:#2563EB;"></i> PNS (Aparatur Sipil Negara)</h4>
+                        <div class="spectrum-item"><strong>Orientasi:</strong> Pelayanan publik regulatif berkelanjutan.</div>
+                        <div class="spectrum-item"><strong>Prinsip:</strong> Stabilitas terjamin, risiko minim.</div>
+                        <div class="spectrum-item"><strong>Kendali:</strong> Kepatuhan terhadap tata aturan baku.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-block">
+                <h4 class="block-title"><i class="fa-solid fa-lightbulb"></i> Analisis SWOT: Wirausaha</h4>
+                <p class="block-subtitle">Dimensi internal bisnis (Kekuatan &amp; Kelemahan) serta lingkungan pasar eksternal (Peluang &amp; Ancaman).</p>
+                <div class="swot-grid">
+                    <div class="swot-card swot-s">
+                        <div class="swot-header"><span class="swot-letter">S</span><h4>Strengths (Kekuatan)</h4></div>
+                        <ul>
+                            <li><i class="fa-solid fa-check"></i> <span><strong>Otonomi Mutlak:</strong> Fleksibilitas menentukan waktu kerja dan kendali penuh visi bisnis.</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span><strong>Potensi Pendapatan:</strong> Pertumbuhan laba tanpa batasan plafon regulasi.</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span><strong>Agilitas Inovasi:</strong> Respons cepat terhadap kebutuhan pasar yang berubah.</span></li>
+                        </ul>
+                    </div>
+                    <div class="swot-card swot-w">
+                        <div class="swot-header"><span class="swot-letter">W</span><h4>Weaknesses (Kelemahan)</h4></div>
+                        <ul>
+                            <li><i class="fa-solid fa-minus"></i> <span><strong>Volatilitas Finansial:</strong> Arus kas pendapatan fluktuatif dan tidak ada jaminan pensiun berkala.</span></li>
+                            <li><i class="fa-solid fa-minus"></i> <span><strong>Beban Risiko:</strong> Kerugian usaha ditanggung secara pribadi.</span></li>
+                            <li><i class="fa-solid fa-minus"></i> <span><strong>Tekanan Stres:</strong> Tuntutan mental operasional harian yang tinggi.</span></li>
+                        </ul>
+                    </div>
+                    <div class="swot-card swot-o">
+                        <div class="swot-header"><span class="swot-letter">O</span><h4>Opportunities (Peluang)</h4></div>
+                        <ul>
+                            <li><i class="fa-solid fa-arrow-up"></i> <span><strong>Ekspansi Digital:</strong> Ekspansi produk digital secara lintas batas geografis.</span></li>
+                            <li><i class="fa-solid fa-arrow-up"></i> <span><strong>Skalabilitas Pasar:</strong> Pertumbuhan bisnis tanpa sekat birokrasi.</span></li>
+                        </ul>
+                    </div>
+                    <div class="swot-card swot-t">
+                        <div class="swot-header"><span class="swot-letter">T</span><h4>Threats (Ancaman)</h4></div>
+                        <ul>
+                            <li><i class="fa-solid fa-triangle-exclamation"></i> <span><strong>Disrupsi Industri:</strong> Persaingan kompetitor harga dan perubahan tren pasar yang cepat.</span></li>
+                            <li><i class="fa-solid fa-triangle-exclamation"></i> <span><strong>Daya Beli Konsumen:</strong> Fluktuasi kondisi ekonomi dan daya beli masyarakat.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-block">
+                <h4 class="block-title"><i class="fa-solid fa-building-columns"></i> Analisis SWOT: PNS / Aparatur Sipil</h4>
+                <p class="block-subtitle">Dimensi internal aparatur negara (Kekuatan &amp; Kelemahan) serta dinamika eksternal reformasi birokrasi (Peluang &amp; Ancaman).</p>
+                <div class="swot-grid">
+                    <div class="swot-card swot-s">
+                        <div class="swot-header"><span class="swot-letter">S</span><h4>Strengths (Kekuatan)</h4></div>
+                        <ul>
+                            <li><i class="fa-solid fa-check"></i> <span><strong>Jaminan Finansial:</strong> Stabilitas gaji bulanan pasti beserta tunjangan negara.</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span><strong>Proteksi Karier:</strong> Tingkat keamanan kerja yang sangat stabil dan terlindungi hukum.</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span><strong>Hari Tua Aman:</strong> Fasilitas dana pensiun terstruktur pasca-purna tugas.</span></li>
+                        </ul>
+                    </div>
+                    <div class="swot-card swot-w">
+                        <div class="swot-header"><span class="swot-letter">W</span><h4>Weaknesses (Kelemahan)</h4></div>
+                        <ul>
+                            <li><i class="fa-solid fa-minus"></i> <span><strong>Birokrasi Hierarkis:</strong> Struktur keputusan ketat yang dapat memperlambat eksekusi ide baru.</span></li>
+                            <li><i class="fa-solid fa-minus"></i> <span><strong>Plafon Pendapatan:</strong> Kenaikan gaji terbatas oleh regulasi dan golongan.</span></li>
+                            <li><i class="fa-solid fa-minus"></i> <span><strong>Mobilitas Terikat:</strong> Kewajiban penempatan dinas daerah sesuai kebutuhan instansi.</span></li>
+                        </ul>
+                    </div>
+                    <div class="swot-card swot-o">
+                        <div class="swot-header"><span class="swot-letter">O</span><h4>Opportunities (Peluang)</h4></div>
+                        <ul>
+                            <li><i class="fa-solid fa-arrow-up"></i> <span><strong>Pengembangan Akademik:</strong> Akses beasiswa magister luar negeri dan pendidikan kedinasan terfasilitasi.</span></li>
+                        </ul>
+                    </div>
+                    <div class="swot-card swot-t">
+                        <div class="swot-header"><span class="swot-letter">T</span><h4>Threats (Ancaman)</h4></div>
+                        <ul>
+                            <li><i class="fa-solid fa-triangle-exclamation"></i> <span><strong>Reformasi Birokrasi:</strong> Digitalisasi sistem dan perampingan posisi administratif.</span></li>
+                            <li><i class="fa-solid fa-triangle-exclamation"></i> <span><strong>Otomasi Layanan:</strong> Tuntutan adaptasi terhadap otomasi layanan publik modern.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-block">
+                <h4 class="block-title"><i class="fa-solid fa-table-columns"></i> Komparasi Matriks &amp; Panduan Pilihan Karier</h4>
+                <p class="block-subtitle">Perbandingan parameter utama serta rasio pertimbangan profil risiko.</p>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Parameter Analisis</th>
+                                <th>Wirausaha</th>
+                                <th>PNS / ASN</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Potensi Finansial</strong></td>
+                                <td>Tanpa batas atas (sesuai skala &amp; performa bisnis)</td>
+                                <td>Pasti dan bertingkat sesuai regulasi golongan</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Keamanan Posisi</strong></td>
+                                <td>Tergantung performa dan daya saing di pasar</td>
+                                <td>Sangat terproteksi oleh payung hukum negara</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Otonomi Kerja</strong></td>
+                                <td>Sangat fleksibel dan mandiri menentukan arah</td>
+                                <td>Terikat jam kantor dinas serta aturan instansi</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Dampak Sosial</strong></td>
+                                <td>Penciptaan lapangan kerja &amp; inovasi pasar</td>
+                                <td>Pelayanan kepentingan masyarakat secara luas</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="grid-3" style="margin-top:18px;">
+                    <div class="mini-card">
+                        <h4><span class="badge badge-red">Tinggi</span> Pilih Wirausaha</h4>
+                        <p>Cocok untuk pribadi berjiwa inovator yang siap menghadapi toleransi risiko tinggi demi kemandirian dan potensi imbalan tak terbatas.</p>
+                    </div>
+                    <div class="mini-card">
+                        <h4><span class="badge badge-blue">Stabil</span> Pilih PNS</h4>
+                        <p>Cocok bagi yang memprioritaskan kepastian proyeksi pendapatan, perlindungan karier, jaminan hari tua, dan pengabdian publik.</p>
+                    </div>
+                    <div class="mini-card">
+                        <h4><span class="badge badge-green">Hybrid</span> Model Sinergi</h4>
+                        <p>Memadukan karier utama yang stabil dengan model investasi sampingan atau portofolio aset produktif secara bertahap.</p>
+                    </div>
+                </div>
+
+                <div class="quote-banner">
+                    Kesimpulan &amp; Refleksi: Kedua jalur memiliki keunggulan dan risiko masing-masing. Pilihlah jalur yang paling selaras dengan prinsip hidup dan profil risiko Anda.
+                </div>
+            </div>
+        </div>
+
+        <!-- TUGAS 2 -->
+        <div id="tugas-2" class="task-panel">
+            <div class="task-header-card">
+                <div class="task-header-top">
+                    <div>
+                        <span class="task-pill"><i class="fa-solid fa-file-word"></i> TUGAS 2 &middot; LAPORAN STUDI KASUS</span>
+                        <h3>Transformasi dan Strategi Pengembangan Kedai Kopi &ldquo;On The Side&rdquo;</h3>
+                        <p class="lead">
+                            Diferensiasi Bisnis, Business Model Canvas &ldquo;Dua Nyawa&rdquo;, Lean Operations, dan Digitalisasi UMKM.
+                        </p>
+                    </div>
+                    <a href="Laporan_On_The_Side.docx" download class="btn btn-primary">
+                        <i class="fa-solid fa-download"></i> Unduh DOCX
+                    </a>
+                </div>
+                <div class="quote-banner">
+                    &ldquo;Menjual pengalaman tempat untuk tinggal, bukan sekadar kopi untuk dibawa pergi.&rdquo;
+                </div>
+                <div class="meta-grid">
+                    <div class="meta-box">
+                        <small>Mata Kuliah</small>
+                        <span>Kewirausahaan</span>
+                    </div>
+                    <div class="meta-box">
+                        <small>Dosen Pengampu</small>
+                        <span>Lilis Aslihah Rachman, S.Kom., M.M., Ph.D.</span>
+                    </div>
+                    <div class="meta-box">
+                        <small>Kelompok / Kelas</small>
+                        <span>Kelompok 3 / Kelas 5A (13 Des 2026)</span>
+                    </div>
+                    <div class="meta-box">
+                        <small>Peran Amar (NIM 241730021)</small>
+                        <span>Anggota 3 &mdash; Business Model Analyst B (BMC Blok 5&ndash;9)</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="chapter-nav" aria-label="Navigasi Bab Laporan">
+                <a href="#t2-ringkasan" class="chapter-link">Ringkasan &amp; Tim</a>
+                <a href="#t2-bab1" class="chapter-link">Bab I: Ruang 3D</a>
+                <a href="#t2-bab2" class="chapter-link">Bab II: SWOT &amp; ERRC</a>
+                <a href="#t2-bab3" class="chapter-link">Bab III: BMC Dua Nyawa</a>
+                <a href="#t2-bab4" class="chapter-link">Bab IV: Lean Ops</a>
+                <a href="#t2-bab5" class="chapter-link">Bab V: Digital &amp; MVP</a>
+                <a href="#t2-bab6" class="chapter-link">Bab VI: Roadmap &amp; Risiko</a>
+                <a href="#t2-bab7" class="chapter-link">Bab VII &amp; Lampiran</a>
+            </nav>
+
+            <!-- RINGKASAN EKSEKUTIF & IDENTITAS KELOMPOK -->
+            <div id="t2-ringkasan" class="content-block">
+                <h4 class="block-title"><i class="fa-solid fa-users"></i> Identitas Kelompok 3 &amp; Ringkasan Eksekutif</h4>
+                <p class="block-subtitle">Tim konsultan bisnis untuk On The Side &mdash; Fakultas Sains dan Teknologi, UIN Sultan Maulana Hasanuddin Banten.</p>
+
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Mahasiswa</th>
+                                <th>NIM</th>
+                                <th>Peran dalam Tim</th>
+                                <th>Dashboard</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Muhamad Arief Rachmatullah</td>
+                                <td>241730035</td>
+                                <td>Anggota 1 &mdash; Business Strategy Consultant (Koordinator + Misi 1: SWOT, Diferensiasi, Blue Ocean, Sinergi Rumah Makan)</td>
+                                <td><a href="https://sites.google.com/view/arief-rachmatullah" target="_blank" style="color:#26593A;font-weight:600;">Tautan</a></td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Raihan Khairul Annas</td>
+                                <td>241730004</td>
+                                <td>Anggota 2 &mdash; Business Model Analyst A (Misi 2: BMC Blok 1&ndash;4 &mdash; CS, VP, Channels, CR)</td>
+                                <td><a href="https://sites.google.com/view/1raihankhairulannas8/portofolio" target="_blank" style="color:#26593A;font-weight:600;">Tautan</a></td>
+                            </tr>
+                            <tr class="row-highlight">
+                                <td>3</td>
+                                <td>Amar Subagja Firdaus</td>
+                                <td>241730021</td>
+                                <td>Anggota 3 &mdash; Business Model Analyst B (Misi 2: BMC Blok 5&ndash;9 &mdash; Revenue, Key Resources/Activities/Partners, Cost)</td>
+                                <td><a href="https://sites.google.com/view/amawdev" target="_blank" style="color:#26593A;font-weight:600;">Tautan</a></td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>Riska Nurnajmah</td>
+                                <td>241730028</td>
+                                <td>Anggota 4 &mdash; Operations Consultant (Misi 3: Lean Operations, 2 Freezer, Steamer/Air Fryer, Cross-Utilization, Waste, SOP)</td>
+                                <td><a href="https://sites.google.com/view/riskainformaticsportfolio/home" target="_blank" style="color:#26593A;font-weight:600;">Tautan</a></td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>Ahza Zulfi Afif</td>
+                                <td>241730027</td>
+                                <td>Anggota 5 &mdash; Digital Marketing Consultant (Misi 4: 3 Konten Storytelling &amp; Evaluasi 3 Fitur MVP)</td>
+                                <td><a href="https://sites.google.com/view/ahzaportfolio/portfolio" target="_blank" style="color:#26593A;font-weight:600;">Tautan</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4 class="sub-h3"><i class="fa-solid fa-compass"></i> Strategi Terpadu per Misi</h4>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Misi</th>
+                                <th>Keputusan Inti</th>
+                                <th>Alasan Bisnis</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1. Diferensiasi</strong></td>
+                                <td>Pindah arena dari kecepatan &amp; harga ke waktu tinggal berkualitas: Slow Bar (Lt1) + Midnight Library (Lt2). Gandeng rumah makan lewat konsep &ldquo;Kenyang di sebelah, kopi di sini&rdquo;.</td>
+                                <td>Fore unggul di modal, skala, aplikasi, dan promo. Aset On The Side (buku pemilik, komunitas, resep keluarga) tidak mudah ditiru jaringan kopi besar; etika tidak jual makan siang menjadi alasan kolaborasi.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2. BMC</strong></td>
+                                <td>Satu identitas, dua ritme: Pekerja kantoran (pagi, cepat &amp; hangat) dan Komunitas &amp; mahasiswa (malam, tinggal lama). Pendapatan tambahan: event, kelas seduh, langganan sarapan, merchandise.</td>
+                                <td>Dua segmen memakai aset yang sama pada jam berbeda. Tidak perlu bangunan kedua.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>3. Lean Ops</strong></td>
+                                <td>Freezer 1 = prep &amp; bumbu; Freezer 2 = dimsum &amp; camilan beku. Steamer + air fryer, tanpa deep-fry. Prep batch di jendela 12.00&ndash;14.30.</td>
+                                <td>Bebas asap, minim sisa, bahan pagi&ndash;malam saling beririsan, rasa konsisten lewat SOP serah-terima.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>4. Digital</strong></td>
+                                <td>3 konten storytelling + 3 fitur MVP (pre-order WA, katalog buku QR, kartu loyalitas digital).</td>
+                                <td>Meniru kecepatan aplikasi Fore dengan biaya hampir nol, sambil memperkuat identitas dan retensi.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="grid-2" style="margin-top:18px;">
+                    <div class="mini-card">
+                        <h4><i class="fa-solid fa-star" style="color:#26593A;"></i> Lima Keunggulan Kompetitif Utama</h4>
+                        <ul>
+                            <li>Midnight Library dari koleksi buku pribadi pemilik.</li>
+                            <li>Barista berpengalaman + komunitas kopi lokal solid.</li>
+                            <li>Resep Thailand otentik dari keluarga.</li>
+                            <li>Dapur ramping tanpa asap yang menjaga aroma kopi dan buku.</li>
+                            <li>Reputasi etis: tidak berebut pasar makan siang.</li>
+                        </ul>
+                    </div>
+                    <div class="mini-card">
+                        <h4><i class="fa-solid fa-list-check" style="color:#26593A;"></i> Prioritas 30 Hari Pertama &amp; Tiga Risiko</h4>
+                        <ul>
+                            <li><strong>Prioritas:</strong> Sepakati pilot voucher rumah makan; uji rasa &amp; aroma menu inti; aktifkan WhatsApp Business + katalog buku QR; kumpulkan baseline 2&ndash;4 minggu.</li>
+                            <li><strong>Risiko Kunjungan Rendah:</strong> Kampanye pindahan berbasis cerita + voucher silang.</li>
+                            <li><strong>Risiko Dapur Kewalahan:</strong> Menu inti kecil + slot pre-order dibatasi kapasitas steamer.</li>
+                            <li><strong>Risiko Fitur Sepi:</strong> Mulai dari WhatsApp, pilot terbatas, ukur KPI.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BAB I -->
+            <div id="t2-bab1" class="content-block">
+                <h4 class="block-title"><i class="fa-solid fa-cubes"></i> BAB I &mdash; Pendahuluan, Gambaran Kasus, dan Pemetaan Ruang 3D</h4>
+                <p class="block-subtitle">Realitas lokasi baru di pinggir jalan utama dekat kawasan perkantoran, pembagian ritme shift, dan visualisasi ruang 3D.</p>
+
+                <div class="grid-3">
+                    <div class="mini-card">
+                        <h4><i class="fa-solid fa-store" style="color:#26593A;"></i> 1. Fore Coffee di Seberang</h4>
+                        <p>Unggul dalam modal besar, aplikasi pemesanan cepat (grab-and-go), dan promo agresif.</p>
+                    </div>
+                    <div class="mini-card">
+                        <h4><i class="fa-solid fa-utensils" style="color:#26593A;"></i> 2. Rumah Makan Sebelah</h4>
+                        <p>Ramai saat makan siang. Pemilik memilih tidak menjual makan siang demi etika dan harmoni tetangga.</p>
+                    </div>
+                    <div class="mini-card">
+                        <h4><i class="fa-solid fa-wind" style="color:#26593A;"></i> 3. Dapur Dua Lantai</h4>
+                        <p>Dapur mungil sehingga dilarang ada asap tebal atau bau minyak menyengat yang naik ke perpustakaan Lantai 2.</p>
+                    </div>
+                </div>
+
+                <h4 class="sub-h3"><i class="fa-solid fa-clock"></i> 1.3 Pembagian Ritme Operasional &amp; Pemetaan Ruang 3D</h4>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Shift / Zona</th>
+                                <th>Jam / Fungsi Bisnis</th>
+                                <th>Sasaran &amp; Strategi Terkait</th>
+                                <th>Misi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Pagi (07.00&ndash;11.30)</strong></td>
+                                <td>Slow Bar Lt.1 &amp; jalur serah cepat</td>
+                                <td>Pekerja kantoran; sarapan cepat &amp; kopi hangat via pre-order WhatsApp</td>
+                                <td>1, 2, 4</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Transisi (12.00&ndash;14.30)</strong></td>
+                                <td>Fasad, Teras &amp; Bar Lt.1</td>
+                                <td>Khusus minuman pasca-makan siang (sinergi rumah makan sebelah) + prep dapur</td>
+                                <td>1, 3, 4</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Sore&ndash;Malam (15.00&ndash;larut)</strong></td>
+                                <td>Slow Bar Lt.1 + Midnight Library Lt.2</td>
+                                <td>Komunitas kopi, mahasiswa tugas akhir, pekerja WFC; menu Thailand bebas asap</td>
+                                <td>1, 2, 3, 4</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4 class="sub-h3"><i class="fa-solid fa-images"></i> 1.5 Dokumentasi Visualisasi 3D On The Side (Klik untuk perbesar)</h4>
+                <div class="figure-grid">
+                    <div class="figure-card" data-lightbox="assets/tugas2/image1.jpg" data-caption="1/6 Tampak Keseluruhan — potongan isometrik dua lantai: Lantai 1 (Slow Bar & Social Hub) dan Lantai 2 (Midnight Library & Cozy Lounge).">
+                        <img src="assets/tugas2/image1.jpg" alt="Tampak Keseluruhan 3D On The Side">
+                        <div class="figure-caption"><strong>1/6 Tampak Keseluruhan:</strong> Potongan isometrik 2 lantai.</div>
+                    </div>
+                    <div class="figure-card" data-lightbox="assets/tugas2/image2.jpg" data-caption="2/6 Fasad & Teras — papan nama bercahaya, jendela kaca besar, dek kayu, dan area merokok terpisah agar bar ber-AC dan buku Lt2 bebas asap.">
+                        <img src="assets/tugas2/image2.jpg" alt="Fasad & Teras 3D">
+                        <div class="figure-caption"><strong>2/6 Fasad &amp; Teras:</strong> Area merokok terpisah &amp; papan nama.</div>
+                    </div>
+                    <div class="figure-card" data-lightbox="assets/tugas2/image3.jpg" data-caption="3/6 Slow Bar Lt.1 — mesin espresso, grinder, manual brew V60, kursi bar, dan tangga menuju Lt2.">
+                        <img src="assets/tugas2/image3.jpg" alt="Slow Bar Lantai 1">
+                        <div class="figure-caption"><strong>3/6 Slow Bar Lt.1:</strong> Panggung barista &amp; serah cepat.</div>
+                    </div>
+                    <div class="figure-card" data-lightbox="assets/tugas2/image4.jpg" data-caption="4/6 Dapur Ramping Tanpa Asap — 2 unit freezer terpisah (prep & frozen snacks), air fryer, dan steamer.">
+                        <img src="assets/tugas2/image4.jpg" alt="Dapur Ramping Tanpa Asap">
+                        <div class="figure-caption"><strong>4/6 Dapur Tanpa Asap:</strong> 2 freezer, steamer, air fryer.</div>
+                    </div>
+                    <div class="figure-card" data-lightbox="assets/tugas2/image5.jpg" data-caption="5/6 Midnight Library & Sudut WFC/Skripsi — rak buku dinding tinggi, lampu kuning hangat, meja laptop untuk tinggal lama.">
+                        <img src="assets/tugas2/image5.jpg" alt="Midnight Library Lantai 2">
+                        <div class="figure-caption"><strong>5/6 Midnight Library:</strong> Zona sunyi Lt.2 &amp; sudut WFC.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BAB II -->
+            <div id="t2-bab2" class="content-block">
+                <h4 class="block-title"><i class="fa-solid fa-chess"></i> BAB II &mdash; Analisis Posisi &amp; Strategi Diferensiasi (Misi 1)</h4>
+                <p class="block-subtitle">Penanggung Jawab: Anggota 1 (Muhamad Arief Rachmatullah) &mdash; Menang dengan mengubah arena persaingan.</p>
+
+                <div class="swot-grid">
+                    <div class="swot-card swot-s">
+                        <div class="swot-header"><span class="swot-letter">S</span><h4>Strengths</h4></div>
+                        <ul>
+                            <li><i class="fa-solid fa-check"></i> Dua lantai berkarakter unik (Slow Bar Lt1 &amp; Midnight Library Lt2).</li>
+                            <li><i class="fa-solid fa-check"></i> Koleksi buku pribadi pemilik melimpah (tak bisa disalin jaringan besar).</li>
+                            <li><i class="fa-solid fa-check"></i> Barista berpengalaman, komunitas kopi lokal solid, pelanggan aktif &gt;22.00.</li>
+                            <li><i class="fa-solid fa-check"></i> Resep Thailand keluarga (Tom Yum, Pad Kra Pao, Thai Tea) &amp; Tim Digital Bisnis.</li>
+                            <li><i class="fa-solid fa-check"></i> Dapur ramping bebas asap &amp; reputasi etis terhadap tetangga.</li>
+                        </ul>
+                    </div>
+                    <div class="swot-card swot-w">
+                        <div class="swot-header"><span class="swot-letter">W</span><h4>Weaknesses</h4></div>
+                        <ul>
+                            <li><i class="fa-solid fa-minus"></i> Bangunan mungil &amp; kapasitas kursi/menu terbatas; dilarang asap/goreng tumis.</li>
+                            <li><i class="fa-solid fa-minus"></i> Tidak ada pendapatan makan siang (konsekuensi keputusan etis).</li>
+                            <li><i class="fa-solid fa-minus"></i> Modal kecil dibanding Fore, belum punya aplikasi sendiri, ketergantungan orang kunci.</li>
+                            <li><i class="fa-solid fa-minus"></i> Brand awareness di lokasi baru perlu dibangun ulang.</li>
+                        </ul>
+                    </div>
+                    <div class="swot-card swot-o">
+                        <div class="swot-header"><span class="swot-letter">O</span><h4>Opportunities</h4></div>
+                        <ul>
+                            <li><i class="fa-solid fa-arrow-up"></i> Pinggir jalan utama dekat perkantoran (arus pekerja pagi &amp; siang).</li>
+                            <li><i class="fa-solid fa-arrow-up"></i> Rumah makan sebelah ramai saat makan siang (sumber arus minuman penutup).</li>
+                            <li><i class="fa-solid fa-arrow-up"></i> Mahasiswa tugas akhir &amp; WFC butuh ruang tenang; jendela malam lewat 22.00.</li>
+                            <li><i class="fa-solid fa-arrow-up"></i> Alat digital murah (WhatsApp Business, QR, spreadsheet) &amp; pendapatan event/kelas.</li>
+                        </ul>
+                    </div>
+                    <div class="swot-card swot-t">
+                        <div class="swot-header"><span class="swot-letter">T</span><h4>Threats</h4></div>
+                        <ul>
+                            <li><i class="fa-solid fa-triangle-exclamation"></i> Fore Coffee di seberang dengan modal besar, aplikasi cepat, dan promo agresif.</li>
+                            <li><i class="fa-solid fa-triangle-exclamation"></i> Perang harga yang menggerus margin &amp; menghilangkan identitas.</li>
+                            <li><i class="fa-solid fa-triangle-exclamation"></i> Pelanggan lama tidak ikut pindah, kolaborasi mitra tidak seimbang, atau keluhan aroma.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h4 class="sub-h3"><i class="fa-solid fa-water"></i> Blue Ocean Strategy (Kerangka ERRC) &amp; Posisi Kompetitif</h4>
+                <div class="grid-4">
+                    <div class="mini-card" style="border-top:3px solid #e74c3c;">
+                        <h4>Eliminate (Hapus)</h4>
+                        <ul>
+                            <li>Menu makan siang</li>
+                            <li>Deep-fry &amp; tumis api besar</li>
+                            <li>Perang harga / diskon agresif</li>
+                            <li>Membuat aplikasi sendiri</li>
+                        </ul>
+                    </div>
+                    <div class="mini-card" style="border-top:3px solid #f59e0b;">
+                        <h4>Reduce (Kurangi)</h4>
+                        <ul>
+                            <li>Kecepatan sebagai identitas</li>
+                            <li>Jumlah menu (3&ndash;4 item inti/shift)</li>
+                            <li>Ketergantungan promo</li>
+                            <li>Bahan terbuang &amp; kebisingan Lt2</li>
+                        </ul>
+                    </div>
+                    <div class="mini-card" style="border-top:3px solid #26593A;">
+                        <h4>Raise (Tingkatkan)</h4>
+                        <ul>
+                            <li>Kualitas seduh &amp; interaksi barista</li>
+                            <li>Kenyamanan tinggal lama (Lt2)</li>
+                            <li>Kekhasan rasa Thailand</li>
+                            <li>Kekuatan komunitas &amp; kebersihan aroma</li>
+                        </ul>
+                    </div>
+                    <div class="mini-card" style="border-top:3px solid #2563EB;">
+                        <h4>Create (Ciptakan)</h4>
+                        <ul>
+                            <li>Midnight Library baca di tempat</li>
+                            <li>Sarapan Kilat WhatsApp</li>
+                            <li>Sinergi &ldquo;Kenyang di sebelah, kopi di sini&rdquo;</li>
+                            <li>Katalog QR &amp; loyalitas pengalaman</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="grid-3" style="margin-top:18px;">
+                    <div class="figure-card" data-lightbox="assets/tugas2/image6.png" data-caption="Peta Persepsi Posisi Kompetitif On The Side dibandingkan Fore Coffee.">
+                        <img src="assets/tugas2/image6.png" alt="Peta Persepsi Kompetitif">
+                        <div class="figure-caption"><strong>Peta Persepsi:</strong> Posisi kompetitif vs Fore Coffee.</div>
+                    </div>
+                    <div class="figure-card" data-lightbox="assets/tugas2/image7.png" data-caption="Strategy Canvas (Kurva Nilai) On The Side vs Fore Coffee berdasarkan penilaian kualitatif skala 1–5.">
+                        <img src="assets/tugas2/image7.png" alt="Strategy Canvas ERRC">
+                        <div class="figure-caption"><strong>Strategy Canvas:</strong> Kurva nilai ERRC (skala 1&ndash;5).</div>
+                    </div>
+                    <div class="figure-card" data-lightbox="assets/tugas2/image8.png" data-caption="Skema Alur Sinergi Kemitraan 'Kenyang di Sebelah, Kopi di Sini' pada jam transisi 12.00–14.30 dan voucher silang.">
+                        <img src="assets/tugas2/image8.png" alt="Sinergi Rumah Makan">
+                        <div class="figure-caption"><strong>Sinergi Mitra:</strong> Alur &ldquo;Kenyang di Sebelah, Kopi di Sini&rdquo;.</div>
+                    </div>
+                </div>
+
+                <div class="quote-banner">
+                    Slogan Kerja: &ldquo;Pelan sejenak, tepat di pinggir jalan.&rdquo; &mdash; Guardrail: jaga dapur bebas asap, perkuat pengalaman dua lantai, dan hindari layanan cepat massal ala Fore.
+                </div>
+            </div>
+
+            <!-- BAB III -->
+            <div id="t2-bab3" class="content-block">
+                <h4 class="block-title"><i class="fa-solid fa-table-cells-large"></i> BAB III &mdash; Business Model Canvas &ldquo;Dua Nyawa&rdquo; (Misi 2)</h4>
+                <p class="block-subtitle">Penanggung Jawab: Anggota 2 (Raihan Khairul Annas &mdash; Blok 1&ndash;4) dan Anggota 3 (Amar Subagja Firdaus &mdash; Blok 5&ndash;9).</p>
+
+                <div class="figure-single" data-lightbox="assets/tugas2/image9.png" data-caption="Gambaran Utuh Business Model Canvas (9 Blok) On The Side — Satu Identitas, Dua Ritme (Nyawa A Pagi & Nyawa B Malam).">
+                    <img src="assets/tugas2/image9.png" alt="Business Model Canvas On The Side">
+                    <div class="figure-caption"><strong>Gambaran Utuh BMC &ldquo;Dua Nyawa&rdquo;:</strong> 9 blok model bisnis terintegrasi (klik untuk perbesar).</div>
+                </div>
+
+                <h4 class="sub-h3"><i class="fa-solid fa-layer-group"></i> Pemetaan 9 Blok BMC &amp; Implementasi Realistis</h4>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Blok BMC</th>
+                                <th>Nyawa A &mdash; Pekerja Kantoran (Pagi)</th>
+                                <th>Nyawa B &mdash; Komunitas &amp; Mahasiswa (Malam)</th>
+                                <th>Implementasi Realistis</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1. Customer Segments</strong> <span class="badge badge-blue">Analyst A</span></td>
+                                <td>Karyawan perkantoran sekitar; waktu singkat; butuh sarapan &amp; kopi andal.</td>
+                                <td>Komunitas kopi, mahasiswa tugas akhir, pekerja WFC/malam (&gt;22.00).</td>
+                                <td>Catat sumber pelanggan di kasir (&ldquo;kantor&rdquo;, &ldquo;kampus&rdquo;, &ldquo;komunitas&rdquo;, &ldquo;lewat&rdquo;).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2. Value Propositions</strong> <span class="badge badge-blue">Analyst A</span></td>
+                                <td>Sarapan Kilat hangat (dimsum kukus/Thai steamed bread), kopi konsisten, serah tanpa antre panjang.</td>
+                                <td>Ruang tinggal: Midnight Library, V60 manual, Sudut WFC/Skripsi, Thai Tea &amp; Tom Yum hangat.</td>
+                                <td>Pagi: 2&ndash;3 paket sarapan di katalog WA. Malam: papan &ldquo;Buku Pekan Ini&rdquo; &amp; seduh manual.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>3. Channels</strong> <span class="badge badge-blue">Analyst A</span></td>
+                                <td>WhatsApp Business, Google Maps, fasad bercahaya, voucher rumah makan, koordinator kantor.</td>
+                                <td>Instagram/TikTok, grup WA komunitas, kolaborasi kampus, event, QR katalog Lt2.</td>
+                                <td>Pasang QR WhatsApp di jendela kaca &amp; bar; QR katalog di meja Lt2.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>4. Customer Relationships</strong> <span class="badge badge-blue">Analyst A</span></td>
+                                <td>Efisien &amp; personal: pesan ulang cepat, &ldquo;pesanan biasa&rdquo;, stempel harian.</td>
+                                <td>Kedekatan &amp; komunitas: sapaan barista, event rutin, usul buku, keanggotaan pengalaman.</td>
+                                <td>Barista mencatat preferensi 5&ndash;10 pelanggan tetap di catatan bersama.</td>
+                            </tr>
+                            <tr class="row-highlight">
+                                <td><strong>5. Revenue Streams</strong> <span class="badge badge-green">Analyst B (Amar)</span></td>
+                                <td>Penjualan sarapan &amp; kopi; paket langganan sarapan; paket kantor.</td>
+                                <td>Penjualan kopi &amp; menu malam; tiket event; kelas seduh; merchandise.</td>
+                                <td>Mulai dari yang mudah: langganan sarapan &amp; tiket event kecil.</td>
+                            </tr>
+                            <tr class="row-highlight">
+                                <td><strong>6. Key Resources</strong> <span class="badge badge-green">Analyst B (Amar)</span></td>
+                                <td>Steamer &amp; Freezer 2 (dimsum); jalur serah di bar; WhatsApp.</td>
+                                <td>Midnight Library, buku, barista, komunitas, Freezer 1 (bumbu Tom Yum).</td>
+                                <td>Satu sumber daya melayani dua segmen: bar, freezer, dan WA yang sama.</td>
+                            </tr>
+                            <tr class="row-highlight">
+                                <td><strong>7. Key Activities</strong> <span class="badge badge-green">Analyst B (Amar)</span></td>
+                                <td>Batch steaming, pengelolaan slot pre-order, serah cepat.</td>
+                                <td>Seduh manual, kurasi buku, event, menjaga zona sunyi Lt2.</td>
+                                <td>Jadwal harian dua ritme + SOP serah-terima shift.</td>
+                            </tr>
+                            <tr class="row-highlight">
+                                <td><strong>8. Key Partnerships</strong> <span class="badge badge-green">Analyst B (Amar)</span></td>
+                                <td>Rumah makan sebelah, kantor sekitar.</td>
+                                <td>Komunitas kopi, kampus, komunitas buku.</td>
+                                <td>Fokus satu mitra utama dulu (rumah makan); mitra lain bertahap.</td>
+                            </tr>
+                            <tr class="row-highlight">
+                                <td><strong>9. Cost Structure</strong> <span class="badge badge-green">Analyst B (Amar)</span></td>
+                                <td>Bahan sarapan beku, listrik steamer, kemasan serah-bawa.</td>
+                                <td>Bahan seduh, listrik AC &amp; lampu, bahan event.</td>
+                                <td>Pantau &ldquo;biaya bahan terbuang&rdquo; per shift demi menjaga margin.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- BAB IV -->
+            <div id="t2-bab4" class="content-block">
+                <h4 class="block-title"><i class="fa-solid fa-gears"></i> BAB IV &mdash; Strategi Operasional Ramping / Lean Operations (Misi 3)</h4>
+                <p class="block-subtitle">Penanggung Jawab: Anggota 4 (Riska Nurnajmah) &mdash; Dapur mungil bebas asap, siap rakit, minim sisa, dan konsisten antar-shift.</p>
+
+                <div class="grid-2">
+                    <div class="mini-card" style="border-left:4px solid #26593A;">
+                        <h4><i class="fa-solid fa-snowflake" style="color:#26593A;"></i> Freezer 1 &mdash; Prep &amp; Bumbu (Malam)</h4>
+                        <ul>
+                            <li>Isi: bumbu dasar Tom Yum, saus Kra Pao, protein terporsi &amp; terbumbui, kaldu beku.</li>
+                            <li>Wadah/kantong tertutup rapat, protein di rak bawah, wajib berlabel (isi&ndash;tanggal&ndash;shift).</li>
+                            <li>Suhu dijaga &le; &minus;18 &deg;C; thaw terkendali di chiller sebelum dimasak.</li>
+                        </ul>
+                    </div>
+                    <div class="mini-card" style="border-left:4px solid #2563EB;">
+                        <h4><i class="fa-solid fa-cube" style="color:#2563EB;"></i> Freezer 2 &mdash; Snack &amp; Dimsum Beku (Pagi &amp; Malam)</h4>
+                        <ul>
+                            <li>Isi: dimsum, Thai steamed bread, camilan beku siap air-fry/kukus.</li>
+                            <li>Dilarang menyimpan bahan mentah beraroma kuat agar tidak kontaminasi aroma.</li>
+                            <li>Prinsip FIFO (First In, First Out) &amp; satu rak satu jenis produk.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="table-wrap" style="margin-top:16px;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Alat / Aspek</th>
+                                <th>Peran Operasional</th>
+                                <th>Kontrol Asap, Aroma &amp; Bottleneck</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Steamer</strong></td>
+                                <td>Pemanas utama dimsum, roti kukus, mangkuk Tom Yum bertutup (pagi &amp; malam).</td>
+                                <td>Hanya uap tanpa asap; slot pre-order pagi dibatasi sesuai 1 siklus steamer.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Air Fryer</strong></td>
+                                <td>Penggoreng kering minim minyak untuk camilan beku, protein Kra Pao Bowl, &amp; roti bites.</td>
+                                <td>Tanpa deep-fry; dekat ventilasi; malam bagi beban dengan steamer agar tidak jenuh.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cross-Utilization</strong></td>
+                                <td>Bumbu dasar Thai (cocolan dimsum + Tom Yum + Kra Pao); dimsum/roti dipakai pagi &amp; malam; Thai Tea untuk 3 shift.</td>
+                                <td>Sisa roti diubah menjadi bites air-fry; batang herba untuk infus kaldu; ampas kopi untuk kompos tanaman teras.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>SOP Shift (14.30&ndash;15.00)</strong></td>
+                                <td>Jendela transisi 12.00&ndash;14.30 khusus minuman + mini-batch prep &amp; serah-terima shift.</td>
+                                <td>Tes rasa 2 orang (base Tom Yum &amp; Thai Tea), dial-in espresso, checklist kebersihan, &amp; &ldquo;uji hidung&rdquo; Lt2.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="figure-single" data-lightbox="assets/tugas2/image10.png" data-caption="Alur Kerja Dapur dan Manajemen Kemacetan (Batch Preparation, Bottleneck Pagi & Malam, serta Kontrol Aroma).">
+                    <img src="assets/tugas2/image10.png" alt="Alur Kerja Dapur Lean Operations">
+                    <div class="figure-caption"><strong>Alur Kerja Dapur &amp; Manajemen Kemacetan:</strong> Sistem batch mingguan, mini-batch harian, dan cook-to-order (klik untuk perbesar).</div>
+                </div>
+            </div>
+
+            <!-- BAB V -->
+            <div id="t2-bab5" class="content-block">
+                <h4 class="block-title"><i class="fa-solid fa-bullhorn"></i> BAB V &mdash; Pemasaran Digital dan Fitur MVP (Misi 4)</h4>
+                <p class="block-subtitle">Penanggung Jawab: Anggota 5 (Ahza Zulfi Afif) &mdash; 3 Konten Storytelling &amp; 3 Fitur Digital MVP berbiaya minimal.</p>
+
+                <div class="grid-3">
+                    <div class="mini-card">
+                        <h4>Konten 1 &mdash; &ldquo;Satu Rumah, Dua Ritme&rdquo;</h4>
+                        <p>Reels/TikTok layar terbagi (07.10 sarapan pekerja &amp; 21.30 mahasiswa di Midnight Library) untuk mendorong pre-order pagi &amp; kunjungan malam.</p>
+                    </div>
+                    <div class="mini-card">
+                        <h4>Konten 2 &mdash; &ldquo;Rak Cerita: Buku Pekan Ini&rdquo;</h4>
+                        <p>Seri mingguan kisah personal pemilik tentang satu buku di rak Lt2 ditemani V60 &amp; QR katalog. Ajakan: &ldquo;Buku apa yang mengubah hidupmu?&rdquo;</p>
+                    </div>
+                    <div class="mini-card">
+                        <h4>Konten 3 &mdash; &ldquo;Tetangga Rasa&rdquo;</h4>
+                        <p>Video kolaborasi di teras bersama rumah makan sebelah (&ldquo;Kenyang di sebelah, kopi di sini&rdquo;) sekaligus edukasi dapur tanpa asap.</p>
+                    </div>
+                </div>
+
+                <h4 class="sub-h3"><i class="fa-solid fa-mobile-screen"></i> Evaluasi &amp; Skor Prioritas 3 Fitur Digital MVP</h4>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Fitur MVP</th>
+                                <th>Cara Kerja</th>
+                                <th>Kemudahan (30%)</th>
+                                <th>Biaya (30%)</th>
+                                <th>Dampak (40%)</th>
+                                <th>Skor Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1. Pre-Order Sarapan Kilat (WA)</strong></td>
+                                <td>Pesan paket &amp; jam ambil via WhatsApp Business &rarr; serah di ujung bar dengan nama.</td>
+                                <td>3</td>
+                                <td>5</td>
+                                <td>5</td>
+                                <td><span class="badge badge-green">4,4 (Prioritas 1)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>2. Katalog Buku Lt2 (QR Code)</strong></td>
+                                <td>QR di meja/rak membuka daftar buku (kode rak, status, rekomendasi pemilik, form usul buku).</td>
+                                <td>5</td>
+                                <td>5</td>
+                                <td>3</td>
+                                <td><span class="badge badge-blue">4,2 (Quick Win)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>3. Kartu Loyalitas Digital</strong></td>
+                                <td>ID nomor WhatsApp dicatat di spreadsheet; milestone berhadiah pengalaman (patuh UU PDP No. 27/2022).</td>
+                                <td>3</td>
+                                <td>4</td>
+                                <td>4</td>
+                                <td><span class="badge badge-amber">3,7 (Tahap 2)</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="figure-single" data-lightbox="assets/tugas2/image11.png" data-caption="Prioritas Implementasi dan Tahapan Peluncuran Fitur Digital MVP (Minggu -2 hingga Bulan 3+).">
+                    <img src="assets/tugas2/image11.png" alt="Tahapan Peluncuran Fitur MVP">
+                    <div class="figure-caption"><strong>Tahapan Peluncuran Fitur MVP:</strong> Katalog QR siap lebih dulu (Minggu &minus;2 s.d. 0), dilanjutkan pilot Pre-Order WA &amp; Kartu Loyalitas (klik untuk perbesar).</div>
+                </div>
+            </div>
+
+            <!-- BAB VI -->
+            <div id="t2-bab6" class="content-block">
+                <h4 class="block-title"><i class="fa-solid fa-diagram-project"></i> BAB VI &mdash; Integrasi Strategi, Roadmap, dan Analisis Risiko</h4>
+                <p class="block-subtitle">Keselarasan Misi 1&ndash;4, peta jalan implementasi Minggu &minus;6 hingga Bulan 6, serta 7 risiko utama &amp; mitigasinya.</p>
+
+                <div class="grid-3">
+                    <div class="figure-card" data-lightbox="assets/tugas2/image12.png" data-caption="Alur Logika Integrasi Strategi Misi 1 hingga Misi 4 beserta umpan balik KPI.">
+                        <img src="assets/tugas2/image12.png" alt="Alur Logika Integrasi">
+                        <div class="figure-caption"><strong>Integrasi Misi 1&ndash;4:</strong> Rantai logika &amp; umpan balik KPI.</div>
+                    </div>
+                    <div class="figure-card" data-lightbox="assets/tugas2/image13.png" data-caption="Roadmap Rencana Implementasi: Tahap Persiapan, Peluncuran, Evaluasi, hingga Pengembangan.">
+                        <img src="assets/tugas2/image13.png" alt="Roadmap Implementasi">
+                        <div class="figure-caption"><strong>Roadmap Implementasi:</strong> Persiapan s.d. Pengembangan.</div>
+                    </div>
+                    <div class="figure-card" data-lightbox="assets/tugas2/image14.png" data-caption="Analisis Risiko Utama (R1–R7), Mitigasi, dan Indikator Pemantauan.">
+                        <img src="assets/tugas2/image14.png" alt="Analisis Risiko">
+                        <div class="figure-caption"><strong>Analisis Risiko:</strong> Pemetaan R1&ndash;R7 &amp; mitigasi.</div>
+                    </div>
+                </div>
+
+                <div class="table-wrap" style="margin-top:18px;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Tahap Roadmap</th>
+                                <th>Rentang Waktu</th>
+                                <th>Program Kunci</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Tahap 1 &mdash; Persiapan</strong></td>
+                                <td>Minggu &minus;6 s.d. 0</td>
+                                <td>Kunci identitas 1 halaman, kesepakatan pilot rumah makan, uji rasa &amp; aroma dapur, SOP &amp; pelatihan barista, WhatsApp Business + QR katalog, penataan zona ruang.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tahap 2 &mdash; Peluncuran</strong></td>
+                                <td>Minggu 1&ndash;4</td>
+                                <td>Kampanye pindahan &ldquo;rombongan komunitas&rdquo;, pilot pre-order slot kecil, pilot voucher Kenyang-Kopi, event pembuka (brew night/bedah buku), operasi 3 shift ber-SOP.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tahap 3 &mdash; Evaluasi</strong></td>
+                                <td>Minggu 5&ndash;8</td>
+                                <td>Rekap KPI baseline 4 pekan, evaluasi waste log &amp; keluhan aroma, tinjauan voucher mitra dua arah, survei singkat dua segmen.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tahap 4 &mdash; Pengembangan</strong></td>
+                                <td>Bulan 3&ndash;6</td>
+                                <td>Kartu loyalitas penuh, kalender event rutin &amp; kelas seduh, langganan sarapan &amp; paket kantor, kemitraan kampus/komunitas buku, kajian produk take-home.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- BAB VII & LAMPIRAN -->
+            <div id="t2-bab7" class="content-block">
+                <h4 class="block-title"><i class="fa-solid fa-flag-checkered"></i> BAB VII &mdash; Penutup, Daftar Pustaka &amp; Lampiran A</h4>
+                <p class="block-subtitle">Kesimpulan strategis, referensi ilmiah, dan daftar konfirmasi lapangan sebelum eksekusi final.</p>
+
+                <ul class="clean-list">
+                    <li><i class="fa-solid fa-circle-check"></i> <span><strong>Keunggulan Kompetitif:</strong> Kombinasi Midnight Library (koleksi buku pemilik), komunitas kopi &amp; barista, resep Thailand keluarga, dan dapur bebas asap dalam satu pengalaman &ldquo;tinggal&rdquo;.</span></li>
+                    <li><i class="fa-solid fa-circle-check"></i> <span><strong>Posisi vs Fore Coffee:</strong> Tidak bersaing di kecepatan massal atau perang harga; pelanggan memakai Fore saat terburu-buru, dan memilih On The Side untuk tinggal lama (Kim &amp; Mauborgne, 2005; Oldenburg, 1989; Pine &amp; Gilmore, 1998).</span></li>
+                    <li><i class="fa-solid fa-circle-check"></i> <span><strong>Operasional &amp; Digital:</strong> Lean operations (2 freezer, steamer, air fryer, SOP) menekan biaya &amp; sisa (Womack &amp; Jones, 2003); digitalisasi minimal (WA, QR, loyalitas) menjaga retensi dengan biaya rendah (Ries, 2011).</span></li>
+                </ul>
+
+                <h4 class="sub-h3"><i class="fa-solid fa-clipboard-question"></i> Lampiran A &mdash; Ringkasan Konfirmasi Lapangan ke Pemilik</h4>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Aspek yang Perlu Dikonfirmasi</th>
+                                <th>Dampak ke Laporan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1&ndash;2</td><td>Jam operasional &amp; menu aktual Fore Coffee serta rumah makan sebelah</td><td>Bab II (jendela malam &amp; anti tumpang-tindih menu)</td></tr>
+                            <tr><td>3&ndash;5</td><td>Kapasitas kursi Lt1/Lt2, jumlah staf/shift, ketersediaan chiller/exhaust, jam buka Lt2 pagi &amp; last order</td><td>Bab III &amp; Bab IV (slot pre-order, kontrol aroma, zona)</td></tr>
+                            <tr><td>6&ndash;8</td><td>Resep standar final &amp; kehalalan, harga jual &amp; struktur biaya, status lokasi, pemasok kopi/Thailand</td><td>Bab III, IV, &amp; VI (margin &amp; pengadaan)</td></tr>
+                            <tr><td>9&ndash;10</td><td>Aturan detail &ldquo;baca di tempat&rdquo; (pinjam bawa pulang) &amp; langkah 6/6 tur 3D</td><td>Bab I &amp; Bab V (katalog QR &amp; risiko buku hilang)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="quote-banner">
+                    Ringkasan 1 Kalimat Diferensiasi Utama Versi Kelompok 3: &ldquo;On The Side: tempat muncul ide dan ketenangan dengan secangkir kopi.&rdquo;
+                </div>
             </div>
         </div>
     </section>
@@ -519,6 +2706,15 @@
         </div>
     </section>
 
+    <!-- LIGHTBOX MODAL -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau Gambar">
+        <div class="lightbox-inner">
+            <button class="lightbox-close" id="lightbox-close" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+            <img id="lightbox-img" src="" alt="Pratinjau gambar laporan">
+            <div class="lightbox-caption" id="lightbox-caption"></div>
+        </div>
+    </div>
+
     <!-- FOOTER -->
     <footer class="footer">
         <p>2026 <strong>Amar Subagja Firdaus</strong> &middot; Dibuat dengan <i class="fa-solid fa-heart"
@@ -567,6 +2763,70 @@
             });
         }, { threshold: 0.3 });
         fills.forEach(f => barObserver.observe(f));
+
+        // Tugas Tab Switcher (all | t1 | t2)
+        const taskButtons = document.querySelectorAll('.task-tab-btn');
+        const panelT1 = document.getElementById('tugas-1');
+        const panelT2 = document.getElementById('tugas-2');
+
+        function setTaskFilter(mode, shouldScroll = false) {
+            taskButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.filter === mode));
+            if (mode === 't1') {
+                panelT1.classList.remove('is-hidden');
+                panelT2.classList.add('is-hidden');
+                if (shouldScroll) panelT1.scrollIntoView({ behavior: 'smooth' });
+            } else if (mode === 't2') {
+                panelT1.classList.add('is-hidden');
+                panelT2.classList.remove('is-hidden');
+                if (shouldScroll) panelT2.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                panelT1.classList.remove('is-hidden');
+                panelT2.classList.remove('is-hidden');
+            }
+        }
+
+        taskButtons.forEach(btn => {
+            btn.addEventListener('click', () => setTaskFilter(btn.dataset.filter, false));
+        });
+
+        function syncTaskFromHash() {
+            const hash = window.location.hash;
+            if (hash === '#tugas-1') {
+                setTaskFilter('t1', true);
+            } else if (hash === '#tugas-2' || hash.startsWith('#t2-')) {
+                setTaskFilter('t2', false);
+                const target = document.querySelector(hash);
+                if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 60);
+            }
+        }
+        window.addEventListener('hashchange', syncTaskFromHash);
+        syncTaskFromHash();
+
+        // Lightbox for 3D visuals & diagrams
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCap = document.getElementById('lightbox-caption');
+        const lightboxClose = document.getElementById('lightbox-close');
+
+        document.querySelectorAll('[data-lightbox]').forEach(card => {
+            card.addEventListener('click', () => {
+                lightboxImg.src = card.dataset.lightbox;
+                lightboxCap.textContent = card.dataset.caption || '';
+                lightbox.classList.add('open');
+            });
+        });
+
+        function closeLightbox() {
+            lightbox.classList.remove('open');
+            lightboxImg.src = '';
+        }
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
     </script>
 </body>
 
